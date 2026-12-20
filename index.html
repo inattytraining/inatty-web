@@ -28,13 +28,13 @@ h2.D{font-size:clamp(44px,6.4vw,88px);max-width:15ch;text-wrap:balance}
 .btn:active{transform:scale(.97)}.btn.k{background:var(--ink);color:#fff}.btn.o{background:var(--or);border-color:var(--or);color:#1a0e03}.btn.l{background:transparent}
 .btn:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid transparent}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .logo{height:26px;width:auto;color:var(--ink)}
 .links{display:flex;gap:24px;font:600 14px Inter;color:var(--mu)}@media(max-width:860px){.links{display:none}}
 nav .btn{padding:10px 18px;font-size:14px}
 /* scroll stages */
-.sc{position:relative}.stage{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;display:flex;align-items:center}
+.sc{position:relative}.stage{contain:layout paint}.stage{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;display:flex;align-items:center}
 .p3{perspective:1400px}.s3{transform-style:preserve-3d}
 /* extruded mark */
 .ext{position:relative;transform-style:preserve-3d}.ext svg{position:absolute;inset:0;width:100%;height:100%}
@@ -55,7 +55,7 @@ nav .btn{padding:10px 18px;font-size:14px}
 .pnames{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.pnames span{font:800 12px Inter;letter-spacing:.2em;padding:9px 14px;border-radius:999px;border:1.5px solid var(--ln);color:var(--mu);transition:all 250ms var(--e)}.pnames span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* hero curva */
 .cw{position:relative;height:540px;perspective:1300px}
-.cplane{position:absolute;left:0;top:20px;width:100%;aspect-ratio:520/500;transform-origin:50% 100%;transform:rotateX(calc(32deg - var(--p)*28deg)) rotateZ(calc(-5deg + var(--p)*5deg))}
+.cplane{position:absolute;left:0;top:20px;width:100%;aspect-ratio:520/500;transform-origin:50% 100%;transform:rotateX(calc(32deg - var(--p)*28deg)) rotateZ(calc(-5deg + var(--p)*5deg));will-change:transform}
 .cvs{position:absolute;left:0;top:12%;width:100%;height:88%;overflow:visible}
 .lim{position:absolute;left:0;top:20%;font:800 11px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
 .cp{position:absolute;padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--ln);font:900 12px Inter;letter-spacing:.2em;box-shadow:0 16px 26px -14px rgba(60,40,20,.45);
@@ -101,7 +101,7 @@ nav .btn{padding:10px 18px;font-size:14px}
 /* 5 pilares */
 #pil{height:300vh;background:var(--bg2)}
 .trio{position:relative;width:100%;height:560px;perspective:1600px}
-.trio .ph{position:absolute;top:30px;left:50%;width:240px;aspect-ratio:390/760;margin-left:-120px;border-radius:36px;border:8px solid var(--ink);overflow:hidden;background:#F5F1EC;box-shadow:0 40px 70px -25px rgba(60,40,20,.45)}
+.trio .ph{position:absolute;top:30px;left:50%;width:240px;aspect-ratio:390/760;margin-left:-120px;border-radius:36px;border:8px solid var(--ink);overflow:hidden;background:#F5F1EC;box-shadow:0 40px 70px -25px rgba(60,40,20,.45);will-change:transform,opacity}
 .trio .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .trio .lab{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;text-align:center}
 .trio .lab b{display:block;font:800 12px Inter;letter-spacing:.22em;color:var(--or)}.trio .lab span{font:800 20px Inter}
@@ -212,7 +212,7 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
   <p class="lead">Cuéntame de ti en unos minutos: tu nivel, tu objetivo y tu día a día. Reviso tu aplicación en persona y te escribo por WhatsApp para el siguiente paso.</p>
   <ul class="apl-l"><li>Aplicar no es pagar</li><li>Te respondo en persona</li><li>Te toma unos minutos</li></ul>
   <a class="btn l" href="https://docs.google.com/forms/d/e/1FAIpQLSdaZWx9rqO_kJI7fc-EQJVtnsCO_-Zu2kf1NSggsNr89_s7kg/viewform" target="_blank" rel="noopener" style="margin-top:22px">Abrir el formulario en otra pestaña</a></div>
- <div class="fbox"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdaZWx9rqO_kJI7fc-EQJVtnsCO_-Zu2kf1NSggsNr89_s7kg/viewform?embedded=true" title="Formulario para aplicar al coaching INATTY" loading="lazy"></iframe></div>
+ <div class="fbox"><iframe data-src="https://docs.google.com/forms/d/e/1FAIpQLSdaZWx9rqO_kJI7fc-EQJVtnsCO_-Zu2kf1NSggsNr89_s7kg/viewform?embedded=true" title="Formulario para aplicar al coaching INATTY" loading="lazy"></iframe></div>
 </div></section>
 <section id="cam"><div class="w">
  <span class="kick">El verdadero problema</span><h2 class="D">Dos caminos desde el mismo punto.</h2>
@@ -230,9 +230,9 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 <section class="sc" id="pil"><div class="stage p3"><div class="w" style="width:100%">
  <span class="kick">La app</span><h2 class="D">Un método. Tres pilares.</h2>
  <div class="trio s3" id="trio">
-  <div class="ph" data-j="0"><img src="assets/pil-potential.webp" alt="POTENTIAL"></div>
-  <div class="ph" data-j="1"><img src="assets/pil-method.webp" alt="METHOD"></div>
-  <div class="ph" data-j="2"><img src="assets/pil-progress.webp" alt="PROGRESS"></div>
+  <div class="ph" data-j="0"><img loading="lazy" decoding="async" src="assets/pil-potential.webp" alt="POTENTIAL"></div>
+  <div class="ph" data-j="1"><img loading="lazy" decoding="async" src="assets/pil-method.webp" alt="METHOD"></div>
+  <div class="ph" data-j="2"><img loading="lazy" decoding="async" src="assets/pil-progress.webp" alt="PROGRESS"></div>
   <div class="lab" id="trioL"><b>POTENTIAL</b><span>Sabes de dónde partes.</span></div>
  </div>
 </div></div></section>
@@ -248,7 +248,7 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 
 <section class="sc" id="coach"><div class="stage p3"><div class="w g2c">
  <div><span class="kick">Así entrenas</span><h2 class="D">Tú entrenas aquí, serie por serie.</h2><p class="lead">Tu coach carga tu plan y te llega solo a la app. Anotas peso, repeticiones y qué tan cerca quedaste del fallo, y ves cómo sube cada ejercicio semana a semana. Datos de ejemplo.</p></div>
- <div class="one s3"><div class="ph"><img src="assets/tu-entreno.webp" alt="Tu progreso por ejercicio en la app: la sentadilla sube de 120 a 142,5 kg en 6 meses"></div></div>
+ <div class="one s3"><div class="ph"><img loading="lazy" decoding="async" src="assets/tu-entreno.webp" alt="Tu progreso por ejercicio en la app: la sentadilla sube de 120 a 142,5 kg en 6 meses"></div></div>
 </div></div></section>
 
 
@@ -292,14 +292,18 @@ const heroImgs=[...document.querySelectorAll('.hph img')], heroN=[...document.qu
 const trio=[...document.querySelectorAll('#trio .ph')], trioL=document.getElementById('trioL'); const TL=[['POTENTIAL','Sabes de dónde partes.'],['METHOD','Sabes qué toca hoy.'],['PROGRESS','Sabes cuánto has avanzado.']];
 const asiP=document.getElementById('asiP'), asiD=document.getElementById('asiD'), asiT=document.getElementById('asiT');
 let hi=-1, ti=-1;
-function upd(){ const vh=innerHeight;
- sc.forEach((s)=>{ const r=s.getBoundingClientRect(); const tot=s.offsetHeight-vh; let p=tot>0?(-r.top)/tot:1; p=Math.max(0,Math.min(1,p)); if(RM)p=1; s.style.setProperty('--p',p.toFixed(4)); s.__p=p; });
- 
- const pp=document.getElementById('pil').__p||0; const c=pp*2; trio.forEach((el,j)=>{ const d=j-c; const x=d*300, rz=d*-38, z=-Math.abs(d)*220; el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${rz}deg)`; el.style.opacity=Math.max(.25,1-Math.abs(d)*.45).toFixed(2); el.style.zIndex=10-Math.round(Math.abs(d)*3); });
- const t=Math.round(c); if(t!==ti){ti=t;trioL.innerHTML='<b>'+TL[t][0]+'</b><span>'+TL[t][1]+'</span>';}
-
+let M=[], VH=innerHeight, PIL=document.getElementById('pil');
+function meas(){ VH=innerHeight; const y=scrollY; M=sc.map((s)=>{ const r=s.getBoundingClientRect(); return {s, top:r.top+y, tot:s.offsetHeight-VH, last:-1}; }); }
+function upd(){ const y=scrollY;
+ for(const m of M){ let p=m.tot>0?(y-m.top)/m.tot:1; p=p<0?0:p>1?1:p; if(RM)p=1; p=Math.round(p*1000)/1000; if(p===m.last)continue; m.last=p; m.s.style.setProperty('--p',p); m.s.__p=p;
+  if(m.s===PIL){ const c=p*2; trio.forEach((el,j)=>{ const d=j-c; el.style.transform=`translateX(${d*300}px) translateZ(${-Math.abs(d)*220}px) rotateY(${d*-38}deg)`; el.style.opacity=Math.max(.25,1-Math.abs(d)*.45).toFixed(2); el.style.zIndex=10-Math.round(Math.abs(d)*3); });
+   const t=Math.round(c); if(t!==ti){ti=t;trioL.innerHTML='<b>'+TL[t][0]+'</b><span>'+TL[t][1]+'</span>';} } }
 }
-let q=false; addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;upd();});}},{passive:true}); addEventListener('resize',upd); upd();
+let q=false; addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;upd();});}},{passive:true});
+let rz=0; const re=()=>{cancelAnimationFrame(rz); rz=requestAnimationFrame(()=>{meas();upd();});}; addEventListener('resize',re); addEventListener('load',re);
+if('ResizeObserver' in window) new ResizeObserver(re).observe(document.body);
+meas(); upd();
+const ifr=document.querySelector('iframe[data-src]'); if(ifr){ const go=()=>{ if(!ifr.src) ifr.src=ifr.dataset.src; }; if('IntersectionObserver' in window){ const o2=new IntersectionObserver((es)=>{ if(es.some((x)=>x.isIntersecting)){go();o2.disconnect();} },{rootMargin:'300px 0px'}); o2.observe(ifr); } else go(); }
 const io=('IntersectionObserver' in window)?new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.25}):null;
 ['paths','vil','cards','pl'].forEach((id)=>{const el=document.getElementById(id); if(io)io.observe(el); else el.classList.add('seen');});
 document.querySelectorAll('.xd').forEach((sv)=>{let h='';const R=(a,b)=>a+Math.random()*(b-a);for(let i=0;i<26;i++){const x=R(100,900),y=R(6,114),r=R(1.2,3.2);h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#FFFFFF" opacity="${R(.15,.45).toFixed(2)}"/>`;}
