@@ -36,6 +36,10 @@ Sb.addEventListener('click',async()=>{if(sending)return;if(!check(cur))return;ev
   ev('generate_lead',{formulario:'aplicar'});ev('formulario_enviado',{servicio:(V['66260604']||'').startsWith('Coaching Online')?'online':'presencial'});
   const n=(V['1710828162']||'').trim().split(/\s+/)[0];document.getElementById('fxOk').textContent=n?('Listo, '+n+'.'):'Listo.';
   steps.forEach(s=>s.hidden=true);done.hidden=false;P.hidden=true;Sb.hidden=true;box.querySelector('.fhd').hidden=true;try{localStorage.removeItem(KEY);}catch(e){}
+  {const nm=(V['1710828162']||'').trim(),sv=(V['66260604']||'').startsWith('Coaching Online')?'coaching online':'coaching presencial',ob=(V['1049563099']||'').trim(),em=(V['emailAddress']||'').trim();
+   const tx='Hola Emmanuel, soy '+(nm||'')+'. Acabo de mandar mi aplicación en inattytraining.com. Me interesa el '+sv+(ob&&ob!=='__other_option__'?' para '+ob.toLowerCase():'')+'.'+(em?' Mi correo: '+em+'.':'');
+   const wl='https://wa.me/528128730580?text='+encodeURIComponent(tx);const a=document.getElementById('fxWa');a.href=wl;a.addEventListener('click',()=>ev('whatsapp_abierto',{desde:'formulario'}));
+   setTimeout(()=>{ev('whatsapp_abierto',{desde:'formulario_auto'});try{location.href=wl;}catch(e){}},2500);} /* el WhatsApp se abre solo con el mensaje listo (Emmanuel, 20-dic-2026) */
   const r=box.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-84});}
  catch(e){M.textContent='No se pudo enviar. Revisa tu conexión y vuelve a tocar «Enviar», o usa el formulario de Google de abajo.';M.hidden=false;Sb.textContent='Enviar mi aplicación';}
  sending=false;Sb.disabled=false;});
