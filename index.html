@@ -14,7 +14,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261221b">
+<link rel="stylesheet" href="site.css?v=20261221c">
 <link rel="stylesheet" href="form.css">
 </head>
 <body>
@@ -55,7 +55,7 @@
 <section id="filosofia" class="fil"><div class="w">
  <span class="kick">Nuestra filosofía</span><h2 class="D">Lo que esperas<br>vs. lo que pasa.</h2>
  <div class="fil-g"><div><p class="lead">Al principio el avance casi no se ve. Ahí se rinde la mayoría. Con método, esa base se convierte en una curva que sube cada vez más rápido.</p>
- <ol class="fil-l"><li><b>1</b><div><h3>Evaluación</h3><p>Sabemos de dónde partes y cuál es tu límite natural.</p></div></li><li><b>2</b><div><h3>Plan en tu app</h3><p>Entreno y comida hechos para ti, serie por serie.</p></div></li><li><b>3</b><div><h3>Ajuste cada semana</h3><p>Revisamos tus números y movemos lo que haga falta.</p></div></li><li><b>4</b><div><h3>Paciencia medida</h3><p>Ves tu curva subir aunque el espejo tarde.</p></div></li></ol></div>
+ <ol class="fil-l"><li><b>1</b><div><h3>Evaluación</h3><p>Sabemos de dónde partes y qué necesitas para avanzar.</p></div></li><li><b>2</b><div><h3>Plan en tu app</h3><p>Entreno y nutrición a tu medida, siempre a la mano.</p></div></li><li><b>3</b><div><h3>Ajuste cada semana</h3><p>Revisamos tus números y movemos lo que haga falta.</p></div></li><li><b>4</b><div><h3>Paciencia medida</h3><p>Tus números te muestran que sí avanzas, incluso antes de que lo veas en el espejo.</p></div></li></ol></div>
  <div class="fil-c"><svg viewBox="0 0 680 380" role="img" aria-label="Gráfica: lo que esperas es una línea recta; lo que pasa con método es una curva lenta al inicio que después sube más rápido">
 <path d="M60 330 L69.3 330.0 L78.7 330.0 L88.0 329.9 L97.3 329.8 L106.7 329.6 L116.0 329.3 L125.3 328.9 L134.7 328.5 L144.0 328.0 L153.3 327.3 L162.7 326.6 L172.0 325.7 L181.3 324.7 L190.7 323.6 L200.0 322.4 L209.3 321.0 L218.7 319.5 L228.0 317.8 L237.3 315.9 L246.7 313.9 L256.0 311.7 L265.3 309.4 L274.7 306.9 L284.0 304.1 L293.3 301.3 L302.7 298.2 L312.0 294.9 L321.3 291.4 L330.7 287.7 L340.0 283.8 L349.3 279.7 L358.7 275.4 L368.0 270.8 L377.3 266.1 L386.7 261.0 L396.0 255.8 L405.3 250.3 L414.7 244.6 L424.0 238.6 L433.3 232.4 L442.7 226.0 L452.0 219.2 L461.3 212.2 L470.7 205.0 L480.0 197.5 L489.3 189.7 L498.7 181.6 L506.9 174.4 Z" fill="#F2912D" opacity=".13"/>
 <line x1="60" y1="16" x2="60" y2="330" stroke="#222" stroke-width="2"/><line x1="60" y1="330" x2="650" y2="330" stroke="#222" stroke-width="2"/>
@@ -120,7 +120,7 @@ if('ResizeObserver' in window) new ResizeObserver(re).observe(document.body);
 meas(); upd();
 const ifr=document.querySelector('iframe[data-src]'); if(ifr){ const go=()=>{ if(!ifr.src) ifr.src=ifr.dataset.src; }; if('IntersectionObserver' in window){ const o2=new IntersectionObserver((es)=>{ if(es.some((x)=>x.isIntersecting)){go();o2.disconnect();} },{rootMargin:'300px 0px'}); o2.observe(ifr); } else go(); }
 const io=('IntersectionObserver' in window)?new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.25}):null;
-['paths','vil','cards','pl'].forEach((id)=>{const el=document.getElementById(id); if(io)io.observe(el); else el.classList.add('seen');});
+['paths','vil','cards','pl'].forEach((id)=>{const el=document.getElementById(id); if(!el)return; if(io)io.observe(el); else el.classList.add('seen');});
 document.querySelectorAll('.xd').forEach((sv)=>{let h='';const R=(a,b)=>a+Math.random()*(b-a);for(let i=0;i<26;i++){const x=R(100,900),y=R(6,114),r=R(1.2,3.2);h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#FFFFFF" opacity="${R(.15,.45).toFixed(2)}"/>`;}
  for(let i=0;i<9;i++){const x=860-i*9,y=118-i*12;h+=`<path d="M${x} ${y} l-26 10 M${x} ${y} l26 6" stroke="#2F5A45" stroke-width="5" stroke-linecap="round" opacity=".9"/>`;}
  h+='<circle cx="842" cy="70" r="7" fill="#C9483B"/><circle cx="868" cy="96" r="6" fill="#F2912D"/><circle cx="852" cy="40" r="5" fill="#E0B060"/>';sv.innerHTML=h;});
