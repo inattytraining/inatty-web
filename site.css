@@ -13,7 +13,7 @@ h2.D{font-size:clamp(44px,6.4vw,88px);max-width:15ch;text-wrap:balance}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid transparent}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-.logo{height:26px;width:auto;color:var(--ink)}
+.logo{height:38px;width:auto;color:var(--ink)}
 .links{display:flex;gap:24px;font:600 14px Inter;color:var(--mu)}@media(max-width:860px){.links{display:none}}
 nav .btn{padding:10px 18px;font-size:14px}
 /* scroll stages */
@@ -188,3 +188,4 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 .fil-k .k1{width:18px;height:4px;border-radius:2px;background:#F2912D}.fil-k .k2{width:18px;border-top:3px dashed #8a8a8a}
 .fil-k .k3{width:14px;height:12px;background:rgba(242,145,45,.18)}.fil-k .k4{width:10px;height:10px;border-radius:50%;background:#F2912D}
 @media (max-width:860px){.fil-k{display:flex}.fil-c .lb,.fil-c .lg,.fil-c .lo{display:none}}
+@media (max-width:600px){.logo{height:30px}}
