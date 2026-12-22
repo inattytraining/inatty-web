@@ -190,3 +190,18 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 @media (max-width:860px){.fil-k{display:flex}.fil-c .lb,.fil-c .lg,.fil-c .lo{display:none}}
 @media (max-width:600px){.logo{height:30px}}
 .promo .cod{display:inline;font:800 inherit;color:#F2912D;letter-spacing:.04em}
+
+/* Versión ligera en celular (21 dic 2026): sin 3D ni secciones que atrapan el scroll */
+@media (max-width:860px){
+#hero,#fin{height:auto!important;--p:1!important}
+#hero .stage{position:relative;top:0;height:auto;padding:36px 0 56px;overflow:visible}
+#fin .stage{position:relative;top:0;height:auto;min-height:72vh;padding:60px 0}
+.p3,.cw,.orbit,.pl,.paths,.vil,.cards,.trio,.duo,.one{perspective:none}
+.s3,.ext,.ring,.nd,.pyr{transform-style:flat}
+.cplane{transform:none!important;will-change:auto}
+.hlogo .ext{transform:none}.hlogo .ext svg:not(:last-child){display:none}
+.big,.trio .ph{transform:none!important;will-change:auto}
+.cp,.hph{will-change:auto}
+.p{transition:opacity .4s ease,transform .4s ease;transform:translateY(16px)}
+.seen .p{transform:none}
+}
