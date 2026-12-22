@@ -1,1 +1,0 @@
-{"pairs": [["${e.bk ? `<button type=\"button\" class=\"ch\" data-rtexm=\"${i}\" style=\"color:#A9632F\">Respaldo: ${esc(e.bk)}</button>` : ''}", ""]]}
