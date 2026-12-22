@@ -189,3 +189,4 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 .fil-k .k3{width:14px;height:12px;background:rgba(242,145,45,.18)}.fil-k .k4{width:10px;height:10px;border-radius:50%;background:#F2912D}
 @media (max-width:860px){.fil-k{display:flex}.fil-c .lb,.fil-c .lg,.fil-c .lo{display:none}}
 @media (max-width:600px){.logo{height:30px}}
+.promo .cod{display:inline;font:800 inherit;color:#F2912D;letter-spacing:.04em}
