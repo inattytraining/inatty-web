@@ -199,7 +199,7 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 .p3,.cw,.orbit,.pl,.paths,.vil,.cards,.trio,.duo,.one{perspective:none}
 .s3,.ext,.ring,.nd,.pyr{transform-style:flat}
 .cplane{transform:none!important;will-change:auto}
-.hlogo .ext{transform:none}.hlogo .ext svg:not(:last-child){display:none}
+.hlogo{display:none}
 .big,.trio .ph{transform:none!important;will-change:auto}
 .cp,.hph{will-change:auto}
 .p{transition:opacity .4s ease,transform .4s ease;transform:translateY(16px)}
