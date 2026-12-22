@@ -21,12 +21,12 @@
  function header(c) { let h = document.getElementById('rs76h'); const on = c && c.ses.start && !c.ses.end && Date.now() - c.ses.start < 6 * 3600e3 && !document.getElementById('rt795');
   document.body.classList.toggle('rs76h', !!on);
   if (!on) { if (h) { h.remove(); const ap = document.getElementById('app'); if (ap && ap.__rs76p != null) { ap.style.paddingTop = ap.__rs76p; ap.__rs76p = null; } } return; }
-  const D = dk(), bg = D ? 'rgba(18,15,12,.97)' : 'rgba(255,255,255,.97)', tx = D ? '#F5F2EE' : '#141414', mu = D ? '#A39E97' : '#6B6560', ln = D ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.12)', tr = D ? '#2C2C2E' : '#F2F0EC';
+  const D = dk(), bg = D ? '#120F0C' : '#FFFFFF', tx = D ? '#F5F2EE' : '#141414', mu = D ? '#A39E97' : '#6B6560', ln = D ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.12)', tr = D ? '#2C2C2E' : '#F2F0EC';
   let s = { n: 0, d: 0 }; try { s = c.a.sets(c.ent, c.j) || s; } catch (e) {}
   const mnu = document.getElementById('mnu787'); let top = 0; try { if (mnu) { const r = mnu.getBoundingClientRect(); const fx = getComputedStyle(mnu).position; if ((fx === 'fixed' || fx === 'sticky') && r.bottom > 0) top = Math.round(r.bottom); } } catch (e) {}
   if (!h) { h = document.createElement('div'); h.id = 'rs76h'; h.setAttribute('data-noprem', '1'); h.setAttribute('data-nofx', '1'); document.body.appendChild(h); }
   h.style.top = top + 'px'; h.style.background = bg; h.style.borderBottom = '1px solid ' + ln; h.style.color = tx;
-  const pct = s.n ? Math.round(s.d / s.n * 100) : 0; const title = 'Entreno ' + c.ent + (c.E.title ? ' · ' + c.E.title : '');
+  const pct = s.n ? Math.round(s.d / s.n * 100) : 0; const title = (c.E.title || ('Entreno ' + c.ent)) + (c.E.sub ? ' · ' + c.E.sub : '');
   const html = `<div class="w"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b style="display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</b><span style="font:700 13px Archivo,sans-serif;color:${mu};font-variant-numeric:tabular-nums"><span data-rs76t>${ms((Date.now() - c.ses.start) / 1000)}</span> · ${s.d}/${s.n} series</span></div><button type="button" data-rs76end style="height:36px;padding:0 16px;border:0;border-radius:18px;background:${GR};color:#fff;font-weight:800;font-size:14px">Terminar</button></div><div style="height:5px;border-radius:3px;background:${tr};margin-top:7px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${OR};border-radius:3px"></div></div></div>`;
   const sig = html.replace(/<span data-rs76t>[^<]*<\/span>/, '');
   if (h.__s !== sig) { h.innerHTML = html; h.__s = sig; } else { const t = h.querySelector('[data-rs76t]'); const v = ms((Date.now() - c.ses.start) / 1000); if (t && t.textContent !== v) t.textContent = v; }
@@ -57,8 +57,8 @@
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-rs76c', id); inp.after(b); }
     if (!inp.__rs76h) { inp.style.display = 'none'; inp.__rs76h = 1; }
     const run = SW && SW.id === id; const tgt = parseInt(inp.getAttribute('placeholder'), 10);
-    const lab = run ? '■ ' + ms((Date.now() - SW.t0) / 1000) : '▶ ' + (isFinite(tgt) && tgt > 0 ? ms(tgt) : '0:00');
-    const css = `width:100%;min-width:0;height:38px;border-radius:10px;font:800 17px 'Big Shoulders Display','Arial Narrow',Archivo,sans-serif;font-variant-numeric:tabular-nums;border:${run ? '0' : '1.5px solid ' + OR};background:${run ? OR : 'transparent'};color:${run ? '#111' : OR}`;
+    const lab = (run ? '\u25A0\u00A0' + ms((Date.now() - SW.t0) / 1000) : '\u25B6\u00A0' + (isFinite(tgt) && tgt > 0 ? ms(tgt) : '0:00'));
+    const css = `width:100%;min-width:0;height:38px;border-radius:10px;font:800 16px 'Big Shoulders Display','Arial Narrow',Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px;overflow:hidden;border:${run ? '0' : '1.5px solid ' + OR};background:${run ? OR : 'transparent'};color:${run ? '#111' : OR}`;
     if (b.__c !== css) { b.style.cssText = css; b.__c = css; } if (b.textContent !== lab) b.textContent = lab; b.setAttribute('aria-label', run ? 'Parar y anotar los segundos' : 'Empezar cronómetro'); }); }); }
 
  function tick() { const c = ctx(); if (!c) { header(null); document.body.classList.remove('rs76s'); return; } header(c); strip(c); cells(c); }
