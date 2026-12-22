@@ -21,7 +21,7 @@
  function paint() { const a = A(); let el = document.getElementById('mb78');
   const bye = () => { if (el) el.remove(); };
   if (!a || a.curScreen !== 'RutinaV2' || !a.sesDone) return bye();
-  const ent = a.ui.rut || a.ui.ent || (a.nextEnt && a.nextEnt()); const j = a.curMC(); if (!ent || !a.sesDone(ent, j)) return bye();
+  const j = a.curMC(); const SS = a.store.ses || {}; const ent = Object.keys(SS).filter((k) => k.slice(k.lastIndexOf('-') + 1) === String(j) && SS[k] && SS[k].end && Date.now() - SS[k].end < 36 * 3600e3).sort((x, y) => SS[y].end - SS[x].end).map((k) => k.slice(0, k.lastIndexOf('-')))[0]; if (!ent) return bye(); /* el último entreno terminado en las últimas 36 h */
   let hid = false; try { hid = localStorage.getItem(kHide(j)) === ent; } catch (e) {} if (hid) return bye();
   const R = calc(); if (!R || !R.low.length) return bye();
   const grp = document.querySelector('[aria-label="Columnas de la hoja"]'); if (!grp || !grp.parentElement) return bye();
@@ -40,7 +40,7 @@ ${R.ok.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px">${R.ok.slice(0
   if (el.parentElement !== grp.parentElement || el.nextElementSibling !== grp) grp.parentElement.insertBefore(el, grp);
   if (el.__h !== html) { el.innerHTML = html; el.__h = html; } }
  document.addEventListener('click', (e) => { const t = e.target; if (!t || !t.closest) return; const a = A();
-  if (t.closest('[data-mb78x]')) { const ent = a.ui.rut || a.ui.ent; try { localStorage.setItem(kHide(a.curMC()), ent); } catch (er) {} paint(); return; }
+  if (t.closest('[data-mb78x]')) { const SS = a.store.ses || {}, j = a.curMC(); const ent = Object.keys(SS).filter((k) => k.slice(k.lastIndexOf('-') + 1) === String(j) && SS[k] && SS[k].end).sort((x, y) => SS[y].end - SS[x].end).map((k) => k.slice(0, k.lastIndexOf('-')))[0]; try { localStorage.setItem(kHide(a.curMC()), ent); } catch (er) {} paint(); return; }
   const b = t.closest('[data-mb78add]'); if (b && a.openPicker) { const id = b.getAttribute('data-mb78add'); a.openPicker({ ent: id, mode: 'add', after: () => { try { a.ui.rut = id; if (window.DC_NAV) window.DC_NAV('RutinaV2.dc.html'); } catch (er) {} } }); } });
  setInterval(() => { try { paint(); } catch (e) {} }, 1500);
  window.INATTY_MB78 = { calc, paint };
