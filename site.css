@@ -231,3 +231,7 @@ footer{padding-block:34px 44px;color:var(--mu);font-size:14px;border-top:1px sol
 @media (prefers-reduced-motion:reduce){.ap-ph{transition:none}}
 /* Computadora: no dibujar secciones fuera de pantalla */
 main>section:not(.sc):not(#aplicar):not(#app){content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* Franja de descarga (22 dic 2026) */
+.dl{padding:28px 0}.dl-c{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;border:1px solid var(--ln);background:var(--bg2);max-width:760px;margin:0 auto}.dl-i{flex:none;width:58px;height:58px;border-radius:14px;background:#0b0b0b;display:flex;align-items:center;justify-content:center}.dl-i svg{width:39px}.dl-t{flex:1;min-width:0}.dl-t b{display:block;font:800 17px/1.3 Inter}.dl-t span{display:block;font:500 14px/1.4 Inter;color:var(--mu)}.dl .btn{padding:12px 22px;font-size:15px}
+@media(max-width:600px){.dl-c{flex-wrap:wrap}.dl-t{flex:1 0 170px}.dl .btn{width:100%}}
