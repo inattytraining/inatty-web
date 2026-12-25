@@ -20,6 +20,7 @@
 /* encabezado: dos renglones que llenan su columna en cualquier pantalla; 1.18 deja libres los acentos */
 #hero h1.enc{max-width:none;margin:0;line-height:1.18;font-size:calc((min(100vw,1160px) - 68px)/2/10.6)}
 @media(max-width:860px){#hero h1.enc{font-size:min(calc((100vw - 48px)/10.6),56px)}}
+@supports(font-size:1cqi){#hero .g>div:first-child{container-type:inline-size}#hero h1.enc{font-size:min(calc(100cqi/10.6),56px)}}
 #hero .enc-n{margin:14px 0 0;font-size:14px;line-height:1.4;color:var(--mu)}
 </style>
 </head>
