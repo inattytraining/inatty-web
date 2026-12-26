@@ -48,7 +48,8 @@ box.querySelector('form').addEventListener('submit',async e=>{e.preventDefault()
   ev('generate_lead',{formulario:'aplicar'});ev('formulario_enviado',{servicio:'online'});
   const wl=liga(mensaje(true));$('fxOk').textContent='Listo, '+val('nombre').split(/\s+/)[0]+'.';
   const a=$('fxWa');a.href=wl;a.addEventListener('click',()=>ev('whatsapp_abierto',{desde:'formulario'}));
-  paso.hidden=true;Sb.hidden=true;$('fxFin').hidden=true;done.hidden=false;V={};try{localStorage.removeItem(KEY);}catch(x){}
+  paso.hidden=true;Sb.hidden=true;$('fxFin').hidden=true;done.hidden=false;try{const y={at:Date.now()};ORDEN.forEach(k=>{y[k]=val(k);});localStorage.setItem('inattyCorto',JSON.stringify(y));}catch(x){} /* para no volver a preguntar lo mismo en la evaluación, solo en este teléfono */
+  V={};try{localStorage.removeItem(KEY);}catch(x){}
   setTimeout(()=>{ev('whatsapp_abierto',{desde:'formulario_auto'});try{abrirWhatsApp(wl);}catch(x){}},2500); /* el WhatsApp se abre solo con el mensaje listo (Emmanuel, 20-dic-2026) */
   const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-84});}
  catch(x){M.textContent='No se pudo enviar. Tus respuestas siguen aquí: vuelve a intentar o mándamelas por WhatsApp.';M.hidden=false;WaE.href=liga(mensaje(false));WaE.hidden=false;Sb.textContent='Enviar mi aplicación';}
