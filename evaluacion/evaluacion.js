@@ -55,7 +55,7 @@ Sb.addEventListener('click',async()=>{if(sending)return;if(!check(cur))return;ev
   steps.forEach(s=>s.hidden=true);done.hidden=false;P.hidden=true;Sb.hidden=true;box.querySelector('.fhd').hidden=true;try{localStorage.removeItem(KEY);localStorage.removeItem('inattyCorto');}catch(e){}
   {const nm=(V['1710828162']||'').trim(),em=(V['emailAddress']||'').trim();
    const tx='Hola Emmanuel, '+(nm?'soy '+nm+'. Ya':'ya')+' mandé mi evaluación inicial en inattytraining.com.'+(em?' Mi correo: '+em+'.':'');
-   const wl='https://wa.me/528128730580?text='+encodeURIComponent(tx);const a=document.getElementById('fxWa');a.href=wl;a.addEventListener('click',()=>ev('whatsapp_abierto',{desde:'evaluacion'}));
+   const wl='https://wa.me/528123720970?text='+encodeURIComponent(tx);const a=document.getElementById('fxWa');a.href=wl;a.addEventListener('click',()=>ev('whatsapp_abierto',{desde:'evaluacion'}));
    setTimeout(()=>{ev('whatsapp_abierto',{desde:'evaluacion_auto'});try{location.href=wl;}catch(e){}},2500);} /* el WhatsApp se abre solo con el mensaje listo (Emmanuel, 20-dic-2026) */
   const r=box.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-84});}
  catch(e){M.textContent='No se pudo enviar. Tus respuestas siguen guardadas en este teléfono. Revisa tu conexión y vuelve a tocar «Enviar mi evaluación».';M.hidden=false;Sb.textContent='Enviar mi evaluación';}
