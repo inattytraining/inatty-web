@@ -19,6 +19,12 @@ if(Y&&Object.keys(YA).every(k=>String(Y[k]||'').trim())){const L=document.queryS
  const c=document.createElement('div');c.className='fya';const t=document.createElement('p');t.textContent='Ya tengo tu nombre, correo, WhatsApp, objetivo y experiencia, '+String(Y.nombre).trim().split(/\s+/)[0]+'. No te los vuelvo a pedir.';
  const b=document.createElement('button');b.type='button';b.textContent='Cambiar esos datos';b.addEventListener('click',()=>{qY.forEach(q=>{q.style.display='';});if(L)L.textContent=l0;c.remove();});
  c.append(t,b);const h3=steps[0].querySelector('.fh');h3.after(c);}
+/* Segundo paso en otro teléfono: solo pide el correo; nombre, contacto, objetivo y experiencia los completa el Apps Script (conCorto) con el formulario corto */
+else if(P2){const L=document.querySelector('#evaluacion .apl-l li:nth-child(2)'),l0=L&&L.textContent,qC=qs.filter(q=>[YA.nombre,YA.whatsapp,YA.objetivo,YA.experiencia].includes(q.dataset.id)),qE=qs.find(q=>q.dataset.id===YA.correo),pE=qE.previousElementSibling,nE=qE.querySelector('.fn'),n0=nE.textContent;
+ qC.forEach(q=>{q.hidden=true;});if(L)L.textContent='15 respuestas son obligatorias y las demás son opcionales';nE.textContent='El mismo correo que pusiste en tu primer formulario.';
+ const c=document.createElement('div');c.className='fya';const t=document.createElement('p');t.textContent='Pon el mismo correo de tu primer formulario. Así no vuelves a escribir tu nombre, tu WhatsApp, tu objetivo ni tu experiencia.';
+ const b=document.createElement('button');b.type='button';b.textContent='No lo llené o usé otro correo';b.addEventListener('click',()=>{qC.forEach(q=>{q.hidden=false;});if(L)L.textContent=l0;nE.textContent=n0;pE.after(qE);c.remove();});
+ c.append(t,b);steps[0].querySelector('.fh').after(c);c.after(qE);}
 function gender(){return V['1831235503']||'';}
 function syncFat(){const g=gender();qs.forEach(q=>{if(q.dataset.g)q.hidden=g?q.dataset.g!==g:q.dataset.g!=='Hombre';});}
 function paint(q){const id=q.dataset.id,v=V[id];q.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
@@ -48,7 +54,7 @@ Sb.addEventListener('click',async()=>{if(sending)return;if(!check(cur))return;ev
   const n=(V['1710828162']||'').trim().split(/\s+/)[0];document.getElementById('fxOk').textContent=n?('Listo, '+n+'.'):'Listo.';
   steps.forEach(s=>s.hidden=true);done.hidden=false;P.hidden=true;Sb.hidden=true;box.querySelector('.fhd').hidden=true;try{localStorage.removeItem(KEY);localStorage.removeItem('inattyCorto');}catch(e){}
   {const nm=(V['1710828162']||'').trim(),em=(V['emailAddress']||'').trim();
-   const tx='Hola Emmanuel, soy '+nm+'. Ya mandé mi evaluación inicial en inattytraining.com.'+(em?' Mi correo: '+em+'.':'');
+   const tx='Hola Emmanuel, '+(nm?'soy '+nm+'. Ya':'ya')+' mandé mi evaluación inicial en inattytraining.com.'+(em?' Mi correo: '+em+'.':'');
    const wl='https://wa.me/528128730580?text='+encodeURIComponent(tx);const a=document.getElementById('fxWa');a.href=wl;a.addEventListener('click',()=>ev('whatsapp_abierto',{desde:'evaluacion'}));
    setTimeout(()=>{ev('whatsapp_abierto',{desde:'evaluacion_auto'});try{location.href=wl;}catch(e){}},2500);} /* el WhatsApp se abre solo con el mensaje listo (Emmanuel, 20-dic-2026) */
   const r=box.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-84});}
