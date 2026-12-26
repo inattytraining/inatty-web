@@ -1,15 +1,13 @@
-/* INATTY · formulario corto: un paso, 4 preguntas. Solo coaching online (Emmanuel, 25-dic-2026).
+/* INATTY · formulario corto: un paso, 5 preguntas. Solo coaching online (Emmanuel, 25-dic-2026).
    DESTINO son los datos del formulario corto de Google. Si DESTINO.url está vacío, no dice «enviado»: muestra el aviso y el botón de WhatsApp. */
 (()=>{const box=document.getElementById('fx');if(!box)return;
-const DESTINO={url:'https://docs.google.com/forms/d/e/1FAIpQLSdxCOZN8CrxUZhHaasEWxuk5JFYUbnwJB24ohy_Y3bCV9q_6A/formResponse',objetivo:'1864797153',experiencia:'1887179621',nombre:'663896974',whatsapp:'447438670'};
-const FIN_PREVENTA=Date.parse('2027-01-05T00:00:00-06:00'); /* termina el 4 de enero a medianoche, hora de Monterrey */
+const DESTINO={url:'https://docs.google.com/forms/d/e/1FAIpQLSdxCOZN8CrxUZhHaasEWxuk5JFYUbnwJB24ohy_Y3bCV9q_6A/formResponse',objetivo:'1864797153',experiencia:'1887179621',nombre:'663896974',whatsapp:'447438670',correo:'1366741956'};
 const KEY='inattyApp2', VIEJO='inattyApp1', TEL='528128730580';
-const ORDEN=['objetivo','experiencia','nombre','whatsapp'];
+const ORDEN=['objetivo','experiencia','nombre','whatsapp','correo'];
 const PARA={'Ganancia de masa muscular':' para ganar músculo','Pérdida de grasa':' para perder grasa','Recomposición corporal':' para recomposición corporal','Competición':' para competir'};
 const $=i=>document.getElementById(i), done=box.querySelector('.fdone'), paso=box.querySelector('.fs[data-s="0"]');
-const Sb=$('fxS'), M=$('fxM'), Pre=$('fxPre'), WaE=$('fxWaE'); let sending=false;
+const Sb=$('fxS'), M=$('fxM'), WaE=$('fxWaE'); let sending=false;
 const ev=(n,p)=>{try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};
-if(Pre)Pre.hidden=!(Date.now()<FIN_PREVENTA);
 
 /* borrador: se guarda solo en el teléfono de la persona */
 let V={};try{V=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){V={};}
@@ -27,13 +25,13 @@ function mal(q,si){q.classList.toggle('bad',si);q.querySelector('.fe').hidden=!s
 qs.forEach(q=>{const id=q.dataset.id;paint(q);
  q.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;V[id]=b.dataset.v;mal(q,false);paint(q);save();});
  q.addEventListener('input',e=>{V[id]=e.target.value;mal(q,false);save();});});
-function ok(q){const v=val(q.dataset.id);if(q.dataset.ty==='tel'){const n=v.replace(/\D/g,'').length;return n>=10&&n<=15;}return q.dataset.ty==='text'?v.length>1:!!v;}
+function ok(q){const v=val(q.dataset.id);if(q.dataset.ty==='tel'){const n=v.replace(/\D/g,'').length;return n>=10&&n<=15;}if(q.dataset.ty==='email')return /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v);return q.dataset.ty==='text'?v.length>1:!!v;}
 function check(){let first=null;qs.forEach(q=>{const g=ok(q);mal(q,!g);if(!g&&!first)first=q;});
  if(first){const r=first.getBoundingClientRect();scrollTo({top:scrollY+r.top-110,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=first.querySelector('input,button');if(f)f.focus({preventScroll:true});}return !first;}
 
 function mensaje(enviada){
  return 'Hola Emmanuel, soy '+val('nombre')+'. '+(enviada?'Acabo de mandar mi aplicación en inattytraining.com. ':'Quiero aplicar desde inattytraining.com. ')
-  +'Me interesa el coaching online'+(PARA[val('objetivo')]||'')+'. Llevo '+val('experiencia')+' entrenando.'+(enviada?'':' Mi WhatsApp: '+val('whatsapp')+'.');}
+  +'Me interesa el coaching online'+(PARA[val('objetivo')]||'')+'. Llevo '+val('experiencia')+' entrenando.'+(enviada?'':' Mi WhatsApp: '+val('whatsapp')+'. Mi correo: '+val('correo')+'.');}
 const liga=t=>'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
 async function enviar(datos){
  if(!DESTINO.url)throw new Error('sin destino');
