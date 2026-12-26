@@ -2,7 +2,7 @@
    DESTINO son los datos del formulario corto de Google. Si DESTINO.url está vacío, no dice «enviado»: muestra el aviso y el botón de WhatsApp. */
 (()=>{const box=document.getElementById('fx');if(!box)return;
 const DESTINO={url:'https://docs.google.com/forms/d/e/1FAIpQLSdxCOZN8CrxUZhHaasEWxuk5JFYUbnwJB24ohy_Y3bCV9q_6A/formResponse',objetivo:'1864797153',experiencia:'1887179621',nombre:'663896974',whatsapp:'447438670',correo:'1366741956'};
-const KEY='inattyApp2', VIEJO='inattyApp1', TEL='528128730580';
+const KEY='inattyApp2', VIEJO='inattyApp1', TEL='528123720970';
 const ORDEN=['objetivo','experiencia','nombre','whatsapp','correo'];
 const PARA={'Ganancia de masa muscular':' para ganar músculo','Pérdida de grasa':' para perder grasa','Recomposición corporal':' para recomposición corporal','Competición':' para competir'};
 const $=i=>document.getElementById(i), done=box.querySelector('.fdone'), paso=box.querySelector('.fs[data-s="0"]');
