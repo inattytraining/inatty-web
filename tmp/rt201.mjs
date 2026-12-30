@@ -1,0 +1,8 @@
+import fs from 'fs'; import { initializeTestEnvironment as I, assertSucceeds as S, assertFails as X } from '@firebase/rules-unit-testing'; import { doc, setDoc } from 'firebase/firestore';
+const e = await I({ projectId: 'demo-inatty', firestore: { rules: fs.readFileSync('../firestore.rules', 'utf8') } }); const f = Date.now() + 9e8;
+await e.withSecurityRulesDisabled(async (c) => { const d = c.firestore(); for (const [u, a] of [['app', { ok: true, arma: true, untilMs: f }], ['auto', { ok: true, auto: true }], ['coa', { ok: true, untilMs: f }], ['ven', { ok: true, arma: true, untilMs: 1 }], ['fin', { ok: false, arma: true }]]) await setDoc(doc(d, 'access/' + u), a); });
+const w = (u, p) => setDoc(doc(e.authenticatedContext(u, { email: u + '@x.com', email_verified: true }).firestore(), p), { v: 1 }); let n = 0; const t = async (k, p) => { await p; n++; console.log('ok', k); };
+await t('suscriptor guarda su rutina', S(w('app', 'clients/app/d/prog'))); await t('autonomy guarda', S(w('auto', 'clients/auto/d/prog')));
+await t('cliente de coaching NO', X(w('coa', 'clients/coa/d/prog'))); await t('vencido NO', X(w('ven', 'clients/ven/d/prog'))); await t('cancelado NO', X(w('fin', 'clients/fin/d/prog'))); await t('sin acceso NO', X(w('nad', 'clients/nad/d/prog')));
+await t('rutina de otro NO', X(w('app', 'clients/coa/d/prog'))); await t('su acceso NO', X(w('app', 'access/app'))); await t('su cfg NO', X(w('app', 'clients/app/d/cfg'))); await t('su own NO', X(w('app', 'clients/app/d/own'))); await t('su main si', S(w('coa', 'clients/coa/d/main')));
+await e.cleanup(); console.log('RT201', n, 'de 11'); process.exit(0);
