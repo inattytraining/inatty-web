@@ -28,7 +28,7 @@ module.exports = ({ onRequest, onCall, HttpsError, admin, db, COACH }) => {
   }
   async function aprobar(req, res) {
     const b = req.body || {}, id = typeof b.r === 'string' ? b.r : ''; if (req.get('origin') && req.get('origin') !== B) return err(res, 403, 'origen');
-    let u; try { u = await admin.auth().verifyIdToken(String(b.t || ''), true); } catch (e) { return err(res, 401, 'sesion'); }
+    let u; try { u = await admin.auth().verifyIdToken(String(b.t || '')); if (!(Date.now() / 1000 - u.iat < 300)) throw new Error('vieja'); /* la página pide un token nuevo: si la sesión fue cortada, no lo obtiene */ } catch (e) { console.error('gpt sesion', String((e && (e.code || e.message)) || e).slice(0, 200)); return err(res, 401, 'sesion'); }
     const Q = id.length > 10 && id.length < 80 ? await leer('gptReq/' + H(id)) : null; if (!Q || Q.exp < Date.now()) return err(res, 400, 'vencida');
     const go = new URL(Q.red); if (Q.st) go.searchParams.set('state', Q.st); go.searchParams.set('iss', B);
     if (b.ok !== true) { await usarUna('gptReq/' + H(id)); go.searchParams.set('error', 'access_denied'); return res.json({ go: go.href }); }
