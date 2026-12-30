@@ -73,3 +73,4 @@
 .pn-hu{border-top:1px solid var(--ln);padding-top:16px}.pn-hu>b{font-size:15px}.pn-hu .pn-mf{margin-top:10px}.pn-hu label{display:grid;gap:6px}.pn-hu input{width:100%;height:48px;border:1px solid var(--ln);border-radius:12px;padding:0 14px;font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:#fff}.pn-hu small{display:block;font-size:13.5px;line-height:1.45;color:var(--mu);margin-top:8px}
 .pa-tb .no button{border:0;background:none;padding:10px 0;font:700 13.5px Inter,system-ui,sans-serif;color:#F2912D;text-decoration:underline;cursor:pointer}
 .pa-c.pot .pa-av{margin:12px 0 10px}
+.pa-dm{border-top:1px solid #2E2A26;margin-top:14px}.pa-dm summary{cursor:pointer;padding:14px 0 4px;font-size:14px;font-weight:700;color:#F2912D}.pa-dm .pa-n{margin-top:8px}
