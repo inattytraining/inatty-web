@@ -2,7 +2,7 @@
 // MCP por HTTP + OAuth 2.1 con PKCE. ChatGPT lee un resumen corto que arma la app (custom.gx) y deja propuestas de rutina;
 // nunca escribe la rutina: la app la enseña y la persona decide. No salen fotos, InBody, lesiones ni mensajes.
 const crypto = require('crypto');
-module.exports = ({ onRequest, onCall, HttpsError, admin, db }) => {
+module.exports = ({ onRequest, onCall, HttpsError, admin, db, COACH }) => {
   const B = 'https://inattytraining.app', RES = B + '/mcp', LIB = require('./gpt.json'), MIN = 60000, DIA = 864e5, TOPE = 300;
   const H = (s) => crypto.createHash('sha256').update(String(s)).digest('hex'), rnd = (n) => crypto.randomBytes(n || 32).toString('base64url');
   const leer = async (p) => { const d = await db.doc(p).get(); return d.exists ? d.data() || {} : null; };
@@ -11,7 +11,7 @@ module.exports = ({ onRequest, onCall, HttpsError, admin, db }) => {
   // solo se regresa a ChatGPT; ninguna otra dirección recibe el permiso
   const okRed = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && !x.username && !x.port && !x.hash && ((x.hostname === 'chatgpt.com' || x.hostname === 'chat.openai.com') && /^\/(connector\/oauth\/[\w-]{1,120}|connector_platform_oauth_redirect)$/.test(x.pathname) || x.hostname === 'platform.openai.com' && x.pathname === '/apps-manage/oauth'); } catch (e) { return false; } };
   const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
-  const acceso = async (uid) => { const a = await leer('access/' + uid); if (!a || a.ok !== true || (a.untilMs && a.untilMs < Date.now())) return null; return { arma: a.arma === true || a.auto === true }; };
+  const acceso = async (uid) => { const g = await leer('clients/' + uid + '/d/gpt'); if (g && g.on === true && g.dueno === true) return { arma: true }; const a = await leer('access/' + uid); if (!a || a.ok !== true || (a.untilMs && a.untilMs < Date.now())) return null; return { arma: a.arma === true || a.auto === true }; };
 
   /* ---- permisos ---- */
   const emitir = async (uid, v) => { const a = rnd(), r = rnd(), at = Date.now(); await Promise.all([db.doc('gptTok/' + H(a)).set({ uid, v, k: 'a', at, exp: at + 60 * MIN }), db.doc('gptTok/' + H(r)).set({ uid, v, k: 'r', at, exp: at + 90 * DIA })]); return { access_token: a, token_type: 'Bearer', expires_in: 3600, refresh_token: r, scope: 'inatty' }; };
@@ -32,10 +32,11 @@ module.exports = ({ onRequest, onCall, HttpsError, admin, db }) => {
     const Q = id.length > 10 && id.length < 80 ? await leer('gptReq/' + H(id)) : null; if (!Q || Q.exp < Date.now()) return err(res, 400, 'vencida');
     const go = new URL(Q.red); if (Q.st) go.searchParams.set('state', Q.st); go.searchParams.set('iss', B);
     if (b.ok !== true) { await usarUna('gptReq/' + H(id)); go.searchParams.set('error', 'access_denied'); return res.json({ go: go.href }); }
-    if (!(await acceso(u.uid))) return err(res, 403, 'acceso');
+    const due = u.email_verified === true && (COACH || []).includes(String(u.email || '').toLowerCase());
+    if (!due && !(await acceso(u.uid))) return err(res, 403, 'acceso');
     if (!(await usarUna('gptReq/' + H(id)))) return err(res, 400, 'vencida');
     const g = (await leer('clients/' + u.uid + '/d/gpt')) || {}, v = g.on === true && g.v ? g.v : rnd(9), code = rnd();
-    await db.doc('clients/' + u.uid + '/d/gpt').set({ on: true, v, at: Date.now() }, { merge: true });
+    await db.doc('clients/' + u.uid + '/d/gpt').set({ on: true, v, dueno: due, at: Date.now() }, { merge: true });
     await db.doc('gptCode/' + H(code)).set({ uid: u.uid, v, red: Q.red, cc: Q.cc, cid: Q.cid, exp: Date.now() + 5 * MIN });
     go.searchParams.set('code', code); res.json({ go: go.href });
   }
@@ -91,7 +92,7 @@ module.exports = ({ onRequest, onCall, HttpsError, admin, db }) => {
     const tk = (/^Bearer ([\w-]{20,200})$/.exec(req.get('authorization') || '') || [])[1], who = await quien(tk, 'a');
     if (!who) { const w = 'Bearer resource_metadata="' + B + '/.well-known/oauth-protected-resource", scope="inatty"'; res.status(401).set('WWW-Authenticate', w); if (m.id == null) { res.send(''); return; } R({ result: { content: [{ type: 'text', text: 'Conecta tu cuenta de INATTY.' }], isError: true, _meta: { 'mcp/www_authenticate': [w + ', error="invalid_token", error_description="Conecta tu cuenta de INATTY"'] } } }); return; }
     if (m.id == null) { res.status(202).send(''); return; }
-    if (m.method === 'initialize') { const v = String((m.params || {}).protocolVersion || ''); return R({ result: { protocolVersion: ['2025-11-25', '2025-06-18', '2025-03-26'].includes(v) ? v : '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'INATTY Training', version: '1.0.0' }, instructions: 'INATTY es una app de entrenamiento natural. Responde en el idioma de la persona, corto y claro. Los números los calcula INATTY. Antes de proponer una rutina consulta ver_mi_resumen y usa solo ejercicios de buscar_ejercicios. Si habla de dolor, lesión o una condición médica, no adaptes la rutina: recomienda un profesional de salud.' } }); }
+    if (m.method === 'initialize') { const v = String((m.params || {}).protocolVersion || ''); return R({ result: { protocolVersion: ['2025-11-25', '2025-06-18', '2025-03-26'].includes(v) ? v : '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'INATTY Training', version: '1.0.0' }, instructions: 'INATTY es una app de entrenamiento natural. Responde en el idioma de la persona, corto y claro. Puedes usar todo lo que sabes y buscar en la web; di qué viene de sus datos de INATTY y qué es información general. Sus números personales los calcula INATTY. Antes de proponer una rutina consulta ver_mi_resumen y usa solo ejercicios de buscar_ejercicios. Si habla de dolor, lesión o una condición médica, no adaptes la rutina: recomienda un profesional de salud.' } }); }
     if (m.method === 'ping') return R({ result: {} });
     if (m.method === 'tools/list') return R({ result: { tools: TOOLS } });
     if (m.method !== 'tools/call') return R({ error: { code: -32601, message: 'No existe' } });
